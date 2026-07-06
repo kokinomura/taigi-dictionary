@@ -11,6 +11,9 @@
   <meta property="og:description" content="收錄教育部《臺灣台語常用詞辭典》的離線台語辭典。查詢、發音、相機掃描，離線即用。">
   <meta property="og:image" content="https://kokinomura.github.io/taigi-dictionary/assets/icon.png">
   <meta property="og:url" content="https://kokinomura.github.io/taigi-dictionary/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;900&display=swap">
   <style>
     :root{
       --bg:#fdfdfd; --card:#ffffff; --fg:#1a1a1a; --muted:#666; --line:#e5e5e5;
@@ -37,19 +40,16 @@
     img{max-width:100%}
     .stage{max-width:1060px;margin:0 auto;padding:1.2rem 1.15rem 3rem}
 
-    .dl{display:inline-flex;align-items:center;gap:.5rem;background:var(--fg);color:var(--bg);
-      text-decoration:none;font-weight:500;font-size:1rem;padding:.75rem 1.3rem;border-radius:12px;
-      box-shadow:var(--shadow)}
-    .dl:hover{opacity:.92}
-    .dl:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-    .dl .a{font-size:1.15rem;line-height:1}
+    .badge-link{display:inline-block;line-height:0;border-radius:8px}
+    .badge-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    .badge{height:44px;width:auto;display:block}
 
     .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;
       padding:.2rem 0 1.1rem;border-bottom:1px solid var(--line)}
     .brand{display:flex;align-items:center;gap:.6rem}
     .brand img{width:42px;height:42px;border-radius:10px;box-shadow:var(--shadow)}
     .brand .nm{font-weight:500;font-size:1.06rem}
-    .bar .dl{padding:.5rem .9rem;font-size:.9rem}
+    .bar .badge{height:34px}
 
     .hero{display:grid;grid-template-columns:1.08fr .92fr;gap:1.8rem;align-items:center;padding:2rem 0 1.4rem}
     .hero .col{display:flex;flex-direction:column;gap:1rem;align-items:flex-start}
@@ -117,8 +117,7 @@
   <div class="stage">
     <div class="bar">
       <div class="brand"><img src="assets/icon.png" alt="Taigi 圖示" width="42" height="42"><span class="nm">Taigi 台語辭典</span></div>
-      <!-- TODO: 官方 App Store 徽章素材（zh-Hant）到手後替換此連結按鈕 -->
-      <a class="dl" href="https://apps.apple.com/tw/app/id6763974066"><span class="a"></span> App Store</a>
+      <a class="badge-link" href="https://apps.apple.com/tw/app/id6763974066" aria-label="從 App Store 下載"><img class="badge" src="assets/appstore-badge.svg" alt="從 App Store 下載" width="109" height="40"></a>
     </div>
 
     <div class="hero">
@@ -127,7 +126,7 @@
         <h1 class="display">把教育部台語辭典，<br>變得好查、好聽</h1>
         <p class="lede">完整收錄《臺灣台語常用詞辭典》29,606 詞目、17,906 例句與全部音檔。安裝後免網路、免登入，隨手即查、即聽。</p>
         <div class="ctarow">
-          <a class="dl" href="https://apps.apple.com/tw/app/id6763974066"><span class="a"></span> 從 App Store 下載</a>
+          <a class="badge-link" href="https://apps.apple.com/tw/app/id6763974066" aria-label="從 App Store 下載"><img class="badge" src="assets/appstore-badge.svg" alt="從 App Store 下載" width="109" height="40"></a>
           <span class="free">免費下載，Pro 一次購買解鎖進階功能。</span>
         </div>
         <p class="devices">iPhone · iPad · Mac · Apple Vision Pro</p>

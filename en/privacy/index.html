@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy — Taigi</title>
-  <meta name="description" content="Privacy policy for the Taigi iOS dictionary app. The app collects no personal information.">
+  <meta name="description" content="Privacy policy for the Taigi iOS dictionary app. The app collects no personally identifying information; it sends a minimal set of data only when the user taps the report-an-error button.">
   <link rel="stylesheet" href="../../style.css">
   <link rel="canonical" href="https://kokinomura.github.io/taigi-dictionary/en/privacy/">
   <link rel="alternate" hreflang="ja" href="https://kokinomura.github.io/taigi-dictionary/ja/privacy/">
@@ -24,16 +24,17 @@
 
     <main>
       <h1>Privacy Policy</h1>
-      <p class="meta">Last updated: 26 May 2026</p>
+      <p class="meta">Last updated: 25 July 2026</p>
 
       <p>The developer of "Taigi" (the "App") respects user privacy and has designed the App to handle as little data as possible. This policy describes how the App handles personal information.</p>
 
       <h2>1. Personal information we collect</h2>
-      <p><strong>The App does not collect any personal information.</strong></p>
+      <p><strong>The App does not collect any personally identifying information.</strong></p>
       <ul>
         <li>No user account is required.</li>
         <li>Search history, favorites, and view history are <strong>stored only on the user's device</strong> and are never transmitted externally.</li>
         <li>The App does not obtain the user's name, email, phone number, location, contacts, or any similar information.</li>
+        <li>The only exception is the information sent when the user taps the "回報：這裡有誤 (report an error)" button themselves (see section 3). That information contains nothing that identifies an individual.</li>
       </ul>
 
       <h2>2. Network requests</h2>
@@ -44,21 +45,46 @@
         <li>The audio file name being requested</li>
       </ul>
       <p>This information is temporarily logged by Cloudflare. The App's developer does not access or analyse these logs for the purpose of identifying individual users. Cloudflare's privacy policy is available at <a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a>.</p>
-      <p>If the user does not download audio (the dictionary text itself is bundled with the App), the App performs no network communication.</p>
+      <p>If the user neither downloads audio (the dictionary text itself is bundled with the App) nor taps the report button described in section 3, the App performs no network communication.</p>
 
-      <h2>3. Third parties</h2>
-      <p>The App does not share any user data with third parties. No advertising, analytics, or tracking SDKs are included in the App.</p>
+      <h2>3. Reporting incorrect content</h2>
+      <p>The "認證700" study cards in the Study tab include a one-tap "回報：這裡有誤 (this is incorrect)" button. <strong>Only when the user taps that button</strong> does the App send the following information over HTTPS to the developer's server (a Cloudflare Worker), for the purpose of correcting errors in the dictionary content. Nothing is sent automatically or in the background.</p>
+      <p>The information sent is limited to:</p>
+      <ul>
+        <li>The dictionary entry ID</li>
+        <li>The reported characters or word (e.g. "茉莉")</li>
+        <li>A source tag (e.g. "cert700")</li>
+        <li>The app version (e.g. Taigi 2.1.0 (6))</li>
+        <li>The OS version (e.g. iOS 18.5)</li>
+      </ul>
+      <p>What is not sent:</p>
+      <ul>
+        <li>Name, email address, phone number, location, or contacts</li>
+        <li>User content such as photos</li>
+        <li>Identifiers such as user IDs or device IDs</li>
+      </ul>
+      <p>IP addresses are processed transiently by Cloudflare for rate limiting (to prevent abuse and repeated submissions), but they are <strong>not stored in the database</strong>.</p>
+      <p>Submitted data is stored in Cloudflare D1 (a database), and the notification email to the developer is delivered via Resend (an email delivery service). The data is used only to correct incorrect content; it is not used to identify individuals and not used for tracking. Because a report contains no information that identifies an individual, it is retained without a set time limit as a record of dictionary corrections. Note that, as there is nothing indicating who submitted a given report, reports cannot be singled out and deleted for a particular user.</p>
+      <p>Under Apple's App Privacy categories this corresponds to Diagnostics (Other Diagnostic Data) and Usage Data (Product Interaction), in both cases "Not Linked to You", not used for tracking, and used for App Functionality.</p>
 
-      <h2>4. Crash reports</h2>
+      <h2>4. Third parties</h2>
+      <p>The App does not share or sell user data to third parties for advertising, analytics, or similar purposes. No advertising, analytics, or tracking SDKs are included in the App.</p>
+      <p>The following service providers (subprocessors) are used to operate the reporting feature and audio delivery described above:</p>
+      <ul>
+        <li>Cloudflare (hosting and storage for Workers, D1, and R2) — <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a></li>
+        <li>Resend (delivery of report notification emails) — <a href="https://resend.com/legal/privacy-policy">privacy policy</a></li>
+      </ul>
+
+      <h2>5. Crash reports</h2>
       <p>If the user has enabled "Share with App Developers" in iOS → Settings → Privacy &amp; Security → Analytics &amp; Improvements, Apple may forward anonymized crash logs to the developer. This sharing is controlled entirely by the iOS system settings and is not a collection mechanism specific to this App.</p>
 
-      <h2>5. Children's personal information</h2>
-      <p>The App has no age restriction, but as stated above it collects no personal information at all. Accordingly, it does not collect personal information from users under 13 either.</p>
+      <h2>6. Children's personal information</h2>
+      <p>The App has no age restriction, but as stated above it collects no personally identifying information. Accordingly, it does not collect personal information from users under 13 either. The reporting feature does not ask for any personal information.</p>
 
-      <h2>6. Changes to this policy</h2>
+      <h2>7. Changes to this policy</h2>
       <p>This policy may be revised in response to changes in applicable law or in the App's specification. Significant changes will be announced on this page.</p>
 
-      <h2>7. Contact</h2>
+      <h2>8. Contact</h2>
       <p>For questions about this policy:</p>
       <ul>
         <li>Email: <a href="mailto:noform.dev@gmail.com">noform.dev@gmail.com</a></li>

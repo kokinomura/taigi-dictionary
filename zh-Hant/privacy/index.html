@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>隱私權政策 — 台語辭典</title>
-  <meta name="description" content="iOS App「台語辭典」之隱私權政策。本 App 不蒐集任何個人資料。">
+  <meta name="description" content="iOS App「台語辭典」之隱私權政策。本 App 不蒐集可識別個人身分的資料；僅在使用者主動回報內容錯誤時，傳送最少量的必要資訊。">
   <link rel="stylesheet" href="../../style.css">
   <link rel="canonical" href="https://kokinomura.github.io/taigi-dictionary/zh-Hant/privacy/">
   <link rel="alternate" hreflang="ja" href="https://kokinomura.github.io/taigi-dictionary/ja/privacy/">
@@ -24,16 +24,17 @@
 
     <main>
       <h1>隱私權政策</h1>
-      <p class="meta">最後更新: 2026 年 5 月 26 日</p>
+      <p class="meta">最後更新: 2026 年 7 月 25 日</p>
 
       <p>本應用程式「台語辭典」（下稱「本 App」）的開發者尊重使用者隱私，並以「儘量不蒐集資料」為設計原則。本政策說明本 App 處理個人資料的方式。</p>
 
       <h2>1. 蒐集的個人資料</h2>
-      <p><strong>本 App 不蒐集任何使用者個人資料。</strong></p>
+      <p><strong>本 App 不蒐集任何可識別使用者個人身分的資料。</strong></p>
       <ul>
         <li>不需要建立帳號。</li>
         <li>搜尋紀錄、收藏與閱覽紀錄<strong>皆僅儲存於使用者本機</strong>，不會傳送至任何外部伺服器。</li>
         <li>不會取得使用者的姓名、電子郵件、電話、位置、通訊錄等資訊。</li>
+        <li>唯一的例外，是使用者主動按下「回報：這裡有誤」按鈕時所傳送的資訊（詳見第 3 節）。該資訊不包含可識別個人身分的內容。</li>
       </ul>
 
       <h2>2. 網路通訊</h2>
@@ -44,21 +45,46 @@
         <li>所請求的音檔檔名</li>
       </ul>
       <p>上述資訊以 Cloudflare 存取紀錄的形式暫存。本 App 開發者不會出於識別個別使用者的目的查閱或分析這些紀錄。Cloudflare 的隱私政策請見 <a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a>。</p>
-      <p>若使用者不下載音檔（辭典本體已內建於 App），本 App 完全不會發送任何網路請求。</p>
+      <p>若使用者不下載音檔（辭典本體已內建於 App），亦未按下第 3 節的回報按鈕，本 App 完全不會發送任何網路請求。</p>
 
-      <h2>3. 提供第三者</h2>
-      <p>本 App 不會將任何使用者資料提供給第三者。亦未植入任何廣告、分析或追蹤 SDK。</p>
+      <h2>3. 內容錯誤回報</h2>
+      <p>學習分頁的「認證700」學習卡片設有「回報：這裡有誤」的一鍵回報按鈕。<strong>僅在使用者主動按下此按鈕時</strong>，本 App 才會為了修正辭典內容的錯誤，以 HTTPS 將下列資訊傳送至開發者的伺服器（Cloudflare Worker）。本 App 不會自動傳送，也不會於背景傳送。</p>
+      <p>傳送的資訊，僅限以下項目:</p>
+      <ul>
+        <li>辭典項目 ID（entry id）</li>
+        <li>回報對象的漢字、詞語（例: 「茉莉」）</li>
+        <li>來源標籤（例: 「cert700」）</li>
+        <li>App 版本（例: Taigi 2.1.0 (6)）</li>
+        <li>作業系統版本（例: iOS 18.5）</li>
+      </ul>
+      <p>不會傳送的資訊:</p>
+      <ul>
+        <li>姓名、電子郵件、電話號碼、位置資訊、通訊錄</li>
+        <li>照片等使用者內容</li>
+        <li>使用者 ID、裝置 ID 等識別碼</li>
+      </ul>
+      <p>IP 位址會由 Cloudflare 為了速率限制（防止濫用與連續重複傳送）而暫時處理，但<strong>不會存入資料庫</strong>。</p>
+      <p>傳送的資料儲存於 Cloudflare D1（資料庫），通知開發者的郵件則透過 Resend（郵件寄送服務）發送。用途僅限於修正錯誤的內容，不會用於識別個人，也不會用於追蹤。由於回報內容不含可識別個人身分的資訊，本 App 不設定保存期限，將其作為辭典的修訂紀錄持續保存。另因回報中沒有可判別傳送者的資訊，無法就特定使用者的回報加以篩選刪除。</p>
+      <p>依 Apple App Privacy 的分類，上述屬於「診斷（其他診斷資料）」與「使用資料（產品互動）」，且皆為「未與您連結」、「不用於追蹤」，用途為「App 功能」。</p>
 
-      <h2>4. 當機回報</h2>
+      <h2>4. 提供第三者</h2>
+      <p>本 App 不會為了廣告或分析等目的，將使用者資料提供或販售給第三者。亦未植入任何廣告、分析或追蹤 SDK。</p>
+      <p>為營運上述回報功能與音檔配送，本 App 使用下列服務提供者（次處理者）:</p>
+      <ul>
+        <li>Cloudflare（Workers、D1 與 R2 之託管及儲存）— <a href="https://www.cloudflare.com/privacypolicy/">隱私政策</a></li>
+        <li>Resend（回報通知郵件之寄送）— <a href="https://resend.com/legal/privacy-policy">隱私政策</a></li>
+      </ul>
+
+      <h2>5. 當機回報</h2>
       <p>若使用者於 iOS「設定 → 隱私權與安全性 → 分析與改進功能」中啟用了「與 App 開發者共享」，Apple 可能會將去識別化的當機紀錄轉發給開發者。此共享由 iOS 系統設定完全控管，並非本 App 主動蒐集。</p>
 
-      <h2>5. 兒童個人資料</h2>
-      <p>本 App 無年齡限制，但如前所述不蒐集任何個人資料，故亦不會自 13 歲以下使用者處取得個人資料。</p>
+      <h2>6. 兒童個人資料</h2>
+      <p>本 App 無年齡限制，但如前所述不蒐集可識別個人身分的資料，故亦不會自 13 歲以下使用者處取得個人資料。回報功能亦不會要求輸入任何個人資料。</p>
 
-      <h2>6. 政策變更</h2>
+      <h2>7. 政策變更</h2>
       <p>本政策可能因法令或本 App 規格變更而修訂。重要變更將於本頁公告。</p>
 
-      <h2>7. 聯絡方式</h2>
+      <h2>8. 聯絡方式</h2>
       <p>如對本政策有任何疑問:</p>
       <ul>
         <li>電子郵件: <a href="mailto:noform.dev@gmail.com">noform.dev@gmail.com</a></li>
